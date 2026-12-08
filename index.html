@@ -43,10 +43,6 @@
 <meta name="twitter:description" content="To help Somali residents build stable lives and succeed in society while keeping their cultural traditions.">
 <meta name="twitter:image" content="https://americansomali.com/share.png">
 
-<!-- Source Serif 4: a book text face (Minion/Times lineage) for long-form reading. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;0,8..60,800;1,8..60,400&display=swap">
 
 <style>
   :root {
@@ -89,7 +85,7 @@
     background-size: cover;
     background-attachment: fixed;
     color: var(--ink);
-    font-family: "Source Serif 4", "Source Serif Pro", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+    font-family: "Times New Roman", Times, serif;
     font-weight: 600;
     text-align: center;
     -webkit-font-smoothing: antialiased;
@@ -444,6 +440,131 @@
     color: var(--ink-soft);
   }
 
+  /* Population section ------------------------------------------------- */
+
+  .population .figure {
+    margin: 1.4rem 0 0;
+    padding: 1.1rem 1.1rem 0.9rem;
+    background: #ffffff;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+  }
+
+  .population .figure-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .population .figure-sub {
+    margin: 0.2rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+
+  .population .chart {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0.7rem 0 0;
+  }
+
+  /* Recessive grid: present enough to read a value, never competing. */
+  .population .grid line {
+    stroke: var(--rule);
+    stroke-width: 1;
+  }
+
+  .population .axis {
+    stroke: rgba(20, 49, 79, 0.35);
+    stroke-width: 1;
+  }
+
+  .population .bar {
+    fill: var(--ink);
+  }
+
+  .population .bar-hit:hover + .bar,
+  .population .bar-hit:focus + .bar {
+    fill: var(--ink-soft);
+  }
+
+  /* Text wears text tokens, never the mark colour. */
+  .population .tick,
+  .population .bar-label,
+  .population .bar-value {
+    font-family: "Times New Roman", Times, serif;
+    fill: var(--ink-soft);
+  }
+
+  .population .tick {
+    font-size: 12px;
+  }
+
+  .population .bar-label {
+    font-size: 14px;
+    fill: var(--ink);
+  }
+
+  .population .bar-value {
+    font-size: 14px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+
+  .population .figure-source {
+    margin: 0.7rem 0 0;
+    font-size: 0.78rem;
+    line-height: 1.5;
+    color: var(--ink-faint);
+  }
+
+  .population details.table-view {
+    margin: 0.6rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+  }
+
+  .population details.table-view summary {
+    cursor: pointer;
+    color: var(--ink-soft);
+  }
+
+  .population table {
+    width: 100%;
+    margin: 0.5rem 0 0;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+  }
+
+  .population th,
+  .population td {
+    padding: 0.35rem 0.5rem;
+    text-align: left;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink);
+  }
+
+  .population td.num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .population .notes {
+    max-width: 44rem;
+    margin: 1.2rem auto 0;
+    padding-left: 1.1rem;
+    text-align: left;
+  }
+
+  .population .notes li {
+    margin: 0 0 0.5rem;
+    font-size: clamp(1rem, 2.6vw, 1.05rem);
+    line-height: 1.7;
+    color: var(--ink);
+  }
+
   footer.site {
     flex-shrink: 0;
     padding: 2rem 1.5rem;
@@ -591,6 +712,80 @@
         <a href="https://www.score.org/mn/">Minnesota SCORE Advisors</a>
         <p>Free, confidential one-on-one mentoring from experienced business volunteers, plus workshops and templates. Chapters serve the Twin Cities and the rest of the state.</p>
       </li>
+    </ul>
+  </section>
+
+  <section class="population" aria-labelledby="population-heading">
+    <h2 id="population-heading">An increasingly large population</h2>
+    <p>Minnesota is home to the largest Somali community in the United States. In 1990 it was almost nobody &mdash; a few hundred people at most. The community that exists today was built inside a single generation, and it is still growing.</p>
+
+    <figure class="figure">
+      <p class="figure-title">Somali population of Minnesota</p>
+      <p class="figure-sub">Counted residents, not a forecast.</p>
+
+      <svg class="chart" viewBox="0 0 720 340" role="img"
+           aria-label="Bar chart. Somali population of Minnesota: 38,873 in 2013; about 91,000 in 2020; about 111,722 in 2024.">
+        <g class="grid">
+          <line x1="70" y1="280" x2="700" y2="280"></line>
+          <line x1="70" y1="215" x2="700" y2="215"></line>
+          <line x1="70" y1="150" x2="700" y2="150"></line>
+          <line x1="70" y1="85"  x2="700" y2="85"></line>
+          <line x1="70" y1="20"  x2="700" y2="20"></line>
+        </g>
+
+        <g class="tick" text-anchor="end">
+          <text x="60" y="284">0</text>
+          <text x="60" y="219">30,000</text>
+          <text x="60" y="154">60,000</text>
+          <text x="60" y="89">90,000</text>
+          <text x="60" y="24">120,000</text>
+        </g>
+
+        <line class="axis" x1="70" y1="280" x2="700" y2="280"></line>
+
+        <g>
+          <rect class="bar-hit" x="130" y="196" width="90" height="84" fill="transparent"></rect>
+          <rect class="bar" x="130" y="196" width="90" height="84" rx="4"></rect>
+          <text class="bar-value" x="175" y="186" text-anchor="middle">38,873</text>
+          <text class="bar-label" x="175" y="302" text-anchor="middle">2013</text>
+        </g>
+
+        <g>
+          <rect class="bar-hit" x="340" y="83" width="90" height="197" fill="transparent"></rect>
+          <rect class="bar" x="340" y="83" width="90" height="197" rx="4"></rect>
+          <text class="bar-value" x="385" y="73" text-anchor="middle">~91,000</text>
+          <text class="bar-label" x="385" y="302" text-anchor="middle">2020</text>
+        </g>
+
+        <g>
+          <rect class="bar-hit" x="550" y="38" width="90" height="242" fill="transparent"></rect>
+          <rect class="bar" x="550" y="38" width="90" height="242" rx="4"></rect>
+          <text class="bar-value" x="595" y="28" text-anchor="middle">~111,722</text>
+          <text class="bar-label" x="595" y="302" text-anchor="middle">2024</text>
+        </g>
+      </svg>
+
+      <details class="table-view">
+        <summary>View as a table</summary>
+        <table>
+          <thead>
+            <tr><th scope="col">Year</th><th scope="col">Somali population of Minnesota</th><th scope="col">Source</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2013</td><td class="num">38,873</td><td>American Community Survey</td></tr>
+            <tr><td>2020</td><td class="num">~91,000</td><td>Decennial Census</td></tr>
+            <tr><td>2024</td><td class="num">~111,722</td><td>American Community Survey</td></tr>
+          </tbody>
+        </table>
+      </details>
+
+      <figcaption class="figure-source">The three figures come from different census products and slightly different definitions of who counts as Somali, so read them as the scale and direction of the change rather than as an exact like-for-like series. Counts of this community are widely considered undercounts. In Minneapolis itself, the 2020 Census put the Somali population at 26,082, or 6.1 percent of the city.</figcaption>
+    </figure>
+
+    <ul class="notes">
+      <li>Somali families in Minnesota are larger than the state's average. Somali households hold about 4.1 people, against roughly 2.4 for Minnesota as a whole.</li>
+      <li>It is a young community. About 47 percent of Somali Minnesotans are under 18, so a large share of the growth ahead is already born and living here.</li>
+      <li>Family size is falling as it does in every immigrant community. Somalia's rate is near 6 children per woman; estimates for Somali Minnesotans run closer to 3.5 to 4. That gap is one generation of change, and it is the single biggest reason long-range guesses about this population are unreliable.</li>
     </ul>
   </section>
 </main>
