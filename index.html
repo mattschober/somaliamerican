@@ -444,75 +444,11 @@
     color: var(--ink-soft);
   }
 
-  /* Floating support note ---------------------------------------------- */
-
-  .support-note {
-    position: fixed;
-    right: 1rem;
-    bottom: 1rem;
-    z-index: 10;
-    max-width: min(20rem, calc(100vw - 2rem));
-    padding: 0.85rem 1rem;
-    border-radius: 10px;
-    background: #ffffff;
-    border: 1px solid var(--rule);
-    border-left: 3px solid var(--gold);
-    box-shadow: 0 10px 28px rgba(20, 49, 79, 0.22);
-    font-family: "Times New Roman", Times, serif;
-    font-size: 0.95rem;
-    line-height: 1.5;
-    color: var(--ink);
-    text-align: left;
-  }
-
-  .support-note p {
-    margin: 0;
-  }
-
-  .support-note-heading {
-    margin: 0 0 0.4rem;
-    font-size: 0.7rem;
-    font-weight: 800;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gold);
-  }
-
-  .support-note .signoff {
-    margin-top: 0.35rem;
-    font-size: 0.85rem;
-    color: var(--ink-soft);
-  }
-
-  /* Divider keeps the standing support request distinct from the notice. */
-  .support-note-support {
-    margin-top: 0.7rem;
-    padding-top: 0.7rem;
-    border-top: 1px solid var(--rule);
-  }
-
-  /* On narrow screens the box spans the width. */
-  @media (max-width: 34rem) {
-    .support-note {
-      left: 1rem;
-      right: 1rem;
-      max-width: none;
-    }
-  }
-
   footer.site {
     flex-shrink: 0;
     padding: 2rem 1.5rem;
     font-size: 0.9rem;
     color: var(--ink-soft);
-  }
-
-  /* The box floats over the page, so keep the footer text clear of it. This
-     has to come after the base footer rule above, or it loses the cascade. */
-  @media (max-width: 34rem) {
-    footer.site {
-      padding-bottom: 18rem;
-    }
   }
 
   footer.site .flags {
@@ -667,13 +603,6 @@
   <p>&copy; 2026 Somali American <span class="star" aria-hidden="true"></span> All rights reserved</p>
   <p class="credit">Powered by <a href="https://matt-schober.com">Schober Tech Advisory</a><br>2136 Ford Parkway #9477, Saint Paul, MN 55116</p>
 </footer>
-
-<aside class="support-note" aria-label="Notice and support note">
-  <h2 class="support-note-heading">Notice</h2>
-  <p>I have been unable to get in contact with Sumaya Ali of Apple Valley. Can someone please have her contact me.</p>
-  <p class="signoff">&mdash; Matt</p>
-  <p class="support-note-support">This website will need support. I am looking for a member of the Somali community who wants to run this website.</p>
-</aside>
 
 <script>
 /* Quote carousel. Without this the slides stack and every quote is readable,
