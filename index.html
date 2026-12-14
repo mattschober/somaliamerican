@@ -519,9 +519,34 @@
     color: var(--ink);
   }
 
-  .population td.num {
+  .population td.num,
+  .population th.num {
     text-align: right;
     font-variant-numeric: tabular-nums;
+  }
+
+  .population .range {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--ink-faint);
+  }
+
+  .population tr.group th {
+    padding-top: 0.9rem;
+    font-weight: 700;
+    color: var(--gold);
+  }
+
+  .population tr.projected td {
+    font-style: italic;
+    color: var(--ink-soft);
+  }
+
+  .population .table-note {
+    margin: 0.6rem 0 0;
+    font-size: 0.8rem;
+    line-height: 1.55;
+    color: var(--ink-faint);
   }
 
   .population .notes {
@@ -633,7 +658,7 @@
   <section class="about" aria-labelledby="about-heading">
     <h2 id="about-heading">Who am I that made this page?</h2>
     <p><span class="name">Matt Schober</span>, believe it or not, is a member of the Somali community! His cousin (those pesky cousins) joined the community. Matt has 35 blood-related cousins, a very large family, and feels that he relates to many Somalis in this way. Now, the Schober family is ingrained with Somali here in Minnesota! How incredible is that. He&rsquo;s also visited with and dated those in the community. There are so many stories to tell.</p>
-    <p>Matt joined the Somali community through family in 2026. Professionally, he is an American businessman and technologist, and he runs <a href="https://matt-schober.com">Schober Tech Advisory</a> out of Saint Paul, Minnesota. His work sits where business and technology meet. That&rsquo;s why this page talks about apps, self-driving cars, and what AI will mean for the way we live and work.</p>
+    <p>Matt joined the Somali community through family in 2026. Professionally, he is an American businessman and technologist, and he runs <a href="https://matt-schober.com">Museion Tech</a> out of Saint Paul, Minnesota. His work sits where business and technology meet. That&rsquo;s why this page talks about apps, self-driving cars, and what AI will mean for the way we live and work.</p>
     <p>He built this page because he is proud to stand alongside a community that is already full of drive, talent, and entrepreneurial spirit. His hope is to help that spirit go further through honest, welcoming, long-lasting businesses that create opportunity for the next generation of Somali Minnesotans, while families keep the culture and traditions that make them who they are.</p>
     <p>Matt is not here to lead the community. He is here to help, to listen, and to point people toward good resources and good leaders. If you have a story, an idea, or an event the community should know about, he would love to hear from you through <a href="https://matt-schober.com">matt-schober.com</a>.</p>
   </section>
@@ -701,7 +726,7 @@
 
     <figure class="figure">
       <p class="figure-title">Somali population of Minnesota</p>
-      <p class="figure-sub">Counted residents, not a forecast.</p>
+      <p class="figure-sub">Bars show counted residents. The table adds projected growth for the next 10 years.</p>
 
       <svg class="chart" viewBox="0 0 720 340" role="img"
            aria-label="Bar chart. Somali population of Minnesota: 38,873 in 2013; about 91,000 in 2020; about 111,722 in 2024.">
@@ -745,18 +770,32 @@
         </g>
       </svg>
 
-      <details class="table-view">
-        <summary>View as a table</summary>
+      <details class="table-view" open>
+        <summary>View as a table, with projections to 2034</summary>
         <table>
           <thead>
-            <tr><th scope="col">Year</th><th scope="col">Somali population of Minnesota</th><th scope="col">Source</th></tr>
+            <tr><th scope="col">Year</th><th scope="col" class="num">Somali population of Minnesota</th><th scope="col" class="num">Growth per year</th><th scope="col">Source</th></tr>
           </thead>
           <tbody>
-            <tr><td>2013</td><td class="num">38,873</td><td>American Community Survey</td></tr>
-            <tr><td>2020</td><td class="num">~91,000</td><td>Decennial Census</td></tr>
-            <tr><td>2024</td><td class="num">~111,722</td><td>American Community Survey</td></tr>
+            <tr><td>2013</td><td class="num">38,873</td><td class="num">&mdash;</td><td>American Community Survey</td></tr>
+            <tr><td>2020</td><td class="num">~91,000</td><td class="num">~13% <span class="range">since 2013*</span></td><td>Decennial Census</td></tr>
+            <tr><td>2024</td><td class="num">~111,722</td><td class="num">~5.3% <span class="range">since 2020</span></td><td>American Community Survey</td></tr>
+          </tbody>
+          <tbody class="projections">
+            <tr class="group"><th scope="rowgroup" colspan="4">Projected, next 10 years (middle estimate, with low&ndash;high range)</th></tr>
+            <tr class="projected"><td>2025</td><td class="num">~115,600<span class="range">114,000&ndash;117,300</span></td><td class="num">3.5% <span class="range">(2&ndash;5%)</span></td><td>Projection</td></tr>
+            <tr class="projected"><td>2026</td><td class="num">~119,700<span class="range">116,200&ndash;123,200</span></td><td class="num">3.5% <span class="range">(2&ndash;5%)</span></td><td>Projection</td></tr>
+            <tr class="projected"><td>2027</td><td class="num">~123,900<span class="range">118,600&ndash;129,300</span></td><td class="num">3.5% <span class="range">(2&ndash;5%)</span></td><td>Projection</td></tr>
+            <tr class="projected"><td>2028</td><td class="num">~128,200<span class="range">120,900&ndash;135,800</span></td><td class="num">3.5% <span class="range">(2&ndash;5%)</span></td><td>Projection</td></tr>
+            <tr class="projected"><td>2029</td><td class="num">~132,700<span class="range">123,400&ndash;142,600</span></td><td class="num">3.5% <span class="range">(2&ndash;5%)</span></td><td>Projection</td></tr>
+            <tr class="projected"><td>2030</td><td class="num">~137,300<span class="range">125,800&ndash;149,700</span></td><td class="num">3.5% <span class="range">(2&ndash;5%)</span></td><td>Projection</td></tr>
+            <tr class="projected"><td>2031</td><td class="num">~142,100<span class="range">128,300&ndash;157,200</span></td><td class="num">3.5% <span class="range">(2&ndash;5%)</span></td><td>Projection</td></tr>
+            <tr class="projected"><td>2032</td><td class="num">~147,100<span class="range">130,900&ndash;165,100</span></td><td class="num">3.5% <span class="range">(2&ndash;5%)</span></td><td>Projection</td></tr>
+            <tr class="projected"><td>2033</td><td class="num">~152,300<span class="range">133,500&ndash;173,300</span></td><td class="num">3.5% <span class="range">(2&ndash;5%)</span></td><td>Projection</td></tr>
+            <tr class="projected"><td>2034</td><td class="num">~157,600<span class="range">136,200&ndash;182,000</span></td><td class="num">3.5% <span class="range">(2&ndash;5%)</span></td><td>Projection</td></tr>
           </tbody>
         </table>
+        <p class="table-note">Projections start from the 2024 count of about 111,722. The middle estimate assumes 3.5% growth a year, slower than the roughly 5.3% a year seen from 2020 to 2024, because family size is falling and the recent pace is unlikely to hold. The low estimate assumes 2% a year; the high estimate assumes the recent pace of about 5% continues. These are simple projections made for this page, not official forecasts. *The 2013&ndash;2020 jump mostly reflects different census products and definitions, not real growth of 13% a year.</p>
       </details>
 
       <figcaption class="figure-source">The three figures come from different census products and slightly different definitions of who counts as Somali, so read them as the scale and direction of the change rather than as an exact like-for-like series. Counts of this community are widely considered undercounts. In Minneapolis itself, the 2020 Census put the Somali population at 26,082, or 6.1 percent of the city.</figcaption>
@@ -776,7 +815,7 @@
     <img class="flag" src="canada-flag.svg" alt="Flag of Canada" width="1000" height="500">
   </div>
   <p>&copy; 2026 Somali American <span class="star" aria-hidden="true"></span> All rights reserved</p>
-  <p class="credit">Powered by <a href="https://matt-schober.com">Schober Tech Advisory</a><br>2136 Ford Parkway #9477, Saint Paul, MN 55116</p>
+  <p class="credit">Powered by <a href="https://matt-schober.com">Museion Tech</a><br>2136 Ford Parkway #9477, Saint Paul, MN 55116</p>
 </footer>
 
 <script>
