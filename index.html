@@ -458,6 +458,31 @@
     fill: var(--ink);
   }
 
+  .population .bar.projected {
+    fill-opacity: 0.28;
+    stroke: var(--ink);
+    stroke-width: 1.5;
+    stroke-dasharray: 5 3;
+  }
+
+  .population .whisker {
+    stroke: var(--ink-soft);
+    stroke-width: 1.5;
+  }
+
+  .population .divider {
+    stroke: rgba(20, 49, 79, 0.35);
+    stroke-width: 1;
+    stroke-dasharray: 3 4;
+  }
+
+  .population .zone-label {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 12px;
+    font-style: italic;
+    fill: var(--ink-faint);
+  }
+
   .population .bar-hit:hover + .bar,
   .population .bar-hit:focus + .bar {
     fill: var(--ink-soft);
@@ -476,7 +501,7 @@
   }
 
   .population .bar-label {
-    font-size: 14px;
+    font-size: 13px;
     fill: var(--ink);
   }
 
@@ -726,47 +751,83 @@
 
     <figure class="figure">
       <p class="figure-title">Somali population of Minnesota</p>
-      <p class="figure-sub">Bars show counted residents. The table adds projected growth for the next 10 years.</p>
+      <p class="figure-sub">Solid bars show counted residents. Lighter dashed bars are projections (middle estimate); the thin lines mark the low&ndash;high range. The table below has every year to 2034.</p>
 
       <svg class="chart" viewBox="0 0 720 340" role="img"
-           aria-label="Bar chart. Somali population of Minnesota: 38,873 in 2013; about 91,000 in 2020; about 111,722 in 2024.">
+           aria-label="Bar chart. Somali population of Minnesota: 38,873 in 2013; about 91,000 in 2020; about 111,722 in 2024. Projected middle estimates: about 119,700 in 2026 (range 116,200 to 123,200); about 137,300 in 2030 (range 125,800 to 149,700); about 157,600 in 2034 (range 136,200 to 182,000).">
         <g class="grid">
           <line x1="70" y1="280" x2="700" y2="280"></line>
-          <line x1="70" y1="215" x2="700" y2="215"></line>
-          <line x1="70" y1="150" x2="700" y2="150"></line>
-          <line x1="70" y1="85"  x2="700" y2="85"></line>
-          <line x1="70" y1="20"  x2="700" y2="20"></line>
+          <line x1="70" y1="228" x2="700" y2="228"></line>
+          <line x1="70" y1="176" x2="700" y2="176"></line>
+          <line x1="70" y1="124" x2="700" y2="124"></line>
+          <line x1="70" y1="72" x2="700" y2="72"></line>
+          <line x1="70" y1="20" x2="700" y2="20"></line>
         </g>
 
         <g class="tick" text-anchor="end">
           <text x="60" y="284">0</text>
-          <text x="60" y="219">30,000</text>
-          <text x="60" y="154">60,000</text>
-          <text x="60" y="89">90,000</text>
-          <text x="60" y="24">120,000</text>
+          <text x="60" y="232">40,000</text>
+          <text x="60" y="180">80,000</text>
+          <text x="60" y="128">120,000</text>
+          <text x="60" y="76">160,000</text>
+          <text x="60" y="24">200,000</text>
         </g>
 
         <line class="axis" x1="70" y1="280" x2="700" y2="280"></line>
 
+        <line class="divider" x1="385" y1="20" x2="385" y2="280"></line>
+        <text class="zone-label" x="377" y="34" text-anchor="end">Counted</text>
+        <text class="zone-label" x="393" y="34">Projected</text>
+
         <g>
-          <rect class="bar-hit" x="130" y="196" width="90" height="84" fill="transparent"></rect>
-          <rect class="bar" x="130" y="196" width="90" height="84" rx="4"></rect>
-          <text class="bar-value" x="175" y="186" text-anchor="middle">38,873</text>
-          <text class="bar-label" x="175" y="302" text-anchor="middle">2013</text>
+          <rect class="bar-hit" x="90.5" y="229.5" width="64" height="50.5" fill="transparent"></rect>
+          <rect class="bar" x="90.5" y="229.5" width="64" height="50.5" rx="4"></rect>
+          <text class="bar-value" x="122.5" y="219.5" text-anchor="middle">38,873</text>
+          <text class="bar-label" x="122.5" y="302" text-anchor="middle">2013</text>
         </g>
 
         <g>
-          <rect class="bar-hit" x="340" y="83" width="90" height="197" fill="transparent"></rect>
-          <rect class="bar" x="340" y="83" width="90" height="197" rx="4"></rect>
-          <text class="bar-value" x="385" y="73" text-anchor="middle">~91,000</text>
-          <text class="bar-label" x="385" y="302" text-anchor="middle">2020</text>
+          <rect class="bar-hit" x="195.5" y="161.7" width="64" height="118.3" fill="transparent"></rect>
+          <rect class="bar" x="195.5" y="161.7" width="64" height="118.3" rx="4"></rect>
+          <text class="bar-value" x="227.5" y="151.7" text-anchor="middle">~91,000</text>
+          <text class="bar-label" x="227.5" y="302" text-anchor="middle">2020</text>
         </g>
 
         <g>
-          <rect class="bar-hit" x="550" y="38" width="90" height="242" fill="transparent"></rect>
-          <rect class="bar" x="550" y="38" width="90" height="242" rx="4"></rect>
-          <text class="bar-value" x="595" y="28" text-anchor="middle">~111,722</text>
-          <text class="bar-label" x="595" y="302" text-anchor="middle">2024</text>
+          <rect class="bar-hit" x="300.5" y="134.8" width="64" height="145.2" fill="transparent"></rect>
+          <rect class="bar" x="300.5" y="134.8" width="64" height="145.2" rx="4"></rect>
+          <text class="bar-value" x="332.5" y="124.80000000000001" text-anchor="middle">~111,722</text>
+          <text class="bar-label" x="332.5" y="302" text-anchor="middle">2024</text>
+        </g>
+
+        <g>
+          <rect class="bar-hit" x="405.5" y="124.4" width="64" height="155.6" fill="transparent"></rect>
+          <rect class="bar projected" x="405.5" y="124.4" width="64" height="155.6" rx="4"></rect>
+          <line class="whisker" x1="437.5" y1="128.9" x2="437.5" y2="119.8"></line>
+          <line class="whisker" x1="429.5" y1="128.9" x2="445.5" y2="128.9"></line>
+          <line class="whisker" x1="429.5" y1="119.8" x2="445.5" y2="119.8"></line>
+          <text class="bar-value" x="437.5" y="111.8" text-anchor="middle">~119,700</text>
+          <text class="bar-label" x="437.5" y="302" text-anchor="middle">2026 (proj.)</text>
+        </g>
+
+        <g>
+          <rect class="bar-hit" x="510.5" y="101.5" width="64" height="178.5" fill="transparent"></rect>
+          <rect class="bar projected" x="510.5" y="101.5" width="64" height="178.5" rx="4"></rect>
+          <line class="whisker" x1="542.5" y1="116.5" x2="542.5" y2="85.4"></line>
+          <line class="whisker" x1="534.5" y1="116.5" x2="550.5" y2="116.5"></line>
+          <line class="whisker" x1="534.5" y1="85.4" x2="550.5" y2="85.4"></line>
+          <text class="bar-value" x="542.5" y="77.4" text-anchor="middle">~137,300</text>
+          <text class="bar-label" x="542.5" y="302" text-anchor="middle">2030 (proj.)</text>
+        </g>
+
+        <g>
+          <rect class="bar-hit" x="615.5" y="75.1" width="64" height="204.9" fill="transparent"></rect>
+          <rect class="bar projected" x="615.5" y="75.1" width="64" height="204.9" rx="4"></rect>
+          <line class="whisker" x1="647.5" y1="102.9" x2="647.5" y2="43.4"></line>
+          <line class="whisker" x1="639.5" y1="102.9" x2="655.5" y2="102.9"></line>
+          <line class="whisker" x1="639.5" y1="43.4" x2="655.5" y2="43.4"></line>
+          <text class="bar-value" x="647.5" y="35.4" text-anchor="middle">~157,600</text>
+          <text class="bar-label" x="647.5" y="302" text-anchor="middle">2034 (proj.)</text>
         </g>
       </svg>
 
